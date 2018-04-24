@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using Macaria.Infrastructure.Data;
 using FluentValidation;
+using System;
 
 namespace Macaria.API.Features.Tenants
 {
@@ -12,12 +13,12 @@ namespace Macaria.API.Features.Tenants
         {
             public Validator()
             {
-                RuleFor(request => request.TenantId).NotEqual(0);
+                RuleFor(request => request.TenantId).NotEqual(default(Guid));
             }
         }
         public class Request : IRequest
         {
-            public int TenantId { get; set; }
+            public Guid TenantId { get; set; }
         }
 
         public class Handler : IRequestHandler<Request>
