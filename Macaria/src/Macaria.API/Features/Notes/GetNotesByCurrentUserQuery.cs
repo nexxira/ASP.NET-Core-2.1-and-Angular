@@ -30,7 +30,9 @@ namespace Macaria.API.Features.Notes
                 {
                     Notes = await _context.Notes
                     .Where(x => x.CreatedBy == _context.Username)
-                    .Select(x => NoteApiModel.FromNote(x)).ToListAsync()
+                    .OrderByDescending(x => x.CreatedOn)
+                    .Select(x => NoteApiModel.FromNote(x))
+                    .ToListAsync()
                 };
         }
     }
