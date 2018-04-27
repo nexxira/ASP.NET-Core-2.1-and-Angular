@@ -26,13 +26,9 @@ namespace Macaria.Infrastructure.Migrations
 
                     b.Property<string>("Body");
 
-                    b.Property<string>("CreatedBy");
-
                     b.Property<DateTime>("CreatedOn");
 
                     b.Property<bool>("IsDeleted");
-
-                    b.Property<string>("LastModifiedBy");
 
                     b.Property<DateTime>("LastModifiedOn");
 
@@ -50,13 +46,9 @@ namespace Macaria.Infrastructure.Migrations
                     b.Property<int>("NoteTagId")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("CreatedBy");
-
                     b.Property<DateTime>("CreatedOn");
 
                     b.Property<bool>("IsDeleted");
-
-                    b.Property<string>("LastModifiedBy");
 
                     b.Property<DateTime>("LastModifiedOn");
 
@@ -78,17 +70,15 @@ namespace Macaria.Infrastructure.Migrations
                     b.Property<int>("TagId")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("CreatedBy");
-
                     b.Property<DateTime>("CreatedOn");
 
                     b.Property<bool>("IsDeleted");
 
-                    b.Property<string>("LastModifiedBy");
-
                     b.Property<DateTime>("LastModifiedOn");
 
                     b.Property<string>("Name");
+
+                    b.Property<string>("Slug");
 
                     b.HasKey("TagId");
 
@@ -100,13 +90,9 @@ namespace Macaria.Infrastructure.Migrations
                     b.Property<int>("UserId")
                         .ValueGeneratedOnAdd();
 
-                    b.Property<string>("CreatedBy");
-
                     b.Property<DateTime>("CreatedOn");
 
                     b.Property<bool>("IsDeleted");
-
-                    b.Property<string>("LastModifiedBy");
 
                     b.Property<DateTime>("LastModifiedOn");
 

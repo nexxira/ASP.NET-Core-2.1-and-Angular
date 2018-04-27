@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Macaria.API.Features.Notes
 {
-    public class GetGetNoteBySlugQuery
+    public class GetNoteBySlugQuery
     {
         public class Request : IRequest<Response> {
             public string Slug { get; set; }
@@ -33,7 +33,7 @@ namespace Macaria.API.Features.Notes
                         .Include(x => x.NoteTags)
                         .Include("NoteTags.Tag")
                         .Where(x =>x.Slug == request.Slug)
-                    .SingleAsync())
+                        .SingleAsync())
                 };
         }
     }
